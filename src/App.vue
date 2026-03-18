@@ -1,5 +1,6 @@
 <template>
   <SpeedInsights />
+  <Analytics />
   <v-app>
     <v-main style="overflow: hidden;">
       <div class="stage">
@@ -50,6 +51,7 @@ import Brick from "./components/Brick.vue";
 import { starWarsWords, alphabet, dinosaurs, shortWords } from "./data/words";
 import { useGrid } from "./composables/useGrid";
 import { SpeedInsights } from "@vercel/speed-insights/vue";
+import { Analytics } from '@vercel/analytics/vue';
 
 type ListKey = "starwars" | "alphabet" | "dinosaurs" | "short";
 
