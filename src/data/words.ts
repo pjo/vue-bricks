@@ -45,6 +45,11 @@ export const alphabet: string[] = [
   "Z", "X", "C", "V", "B", "N", "M",
 ];
 
+export const shortWords2to3: string[] = [
+  "an", "as", "at", "be", "by", "do", "go", "he", "if", "in", "is", "it", "me", "my", "no", "of", "on", "or", "so", "to", "up", "us", "we",
+  "and", "are", "but", "can", "for", "not", "the", "you"
+];
+
 export const starWarsWords: string[] = [
   "Jedi",
   "Sith",
