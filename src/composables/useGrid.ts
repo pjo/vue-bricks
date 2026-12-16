@@ -11,11 +11,22 @@ export function useGrid(
   const brickSize = ref(100);
   const fontSize = ref(14);
 
+  // Captured once on load — assumed to be the "100% zoom" baseline for this screen.
+  const baseDpr = window.devicePixelRatio;
+
+  function getZoom(): number {
+    return Math.max(1, window.devicePixelRatio / baseDpr);
+  }
+
   function calculateGrid(vw?: number, vh?: number) {
     const el = containerRef.value;
     if (!el) return;
-    if (vw === undefined) vw = el.clientWidth;
-    if (vh === undefined) vh = el.clientHeight;
+    const remPx = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const zoom = getZoom() * (remPx / 16);
+    const effectiveVw = (vw ?? el.clientWidth) * zoom;
+    const effectiveVh = (vh ?? el.clientHeight) * zoom;
+    vw = effectiveVw;
+    vh = effectiveVh;
     const N = words.value.length;
 
     let bestScore = 0;
@@ -49,13 +60,27 @@ export function useGrid(
   }
 
   let observer: ResizeObserver | undefined;
+  let cleanupZoomWatch: (() => void) | undefined;
+
+  function watchZoom() {
+    cleanupZoomWatch?.();
+    const mq = window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
+    const handler = () => {
+      calculateGrid();
+      watchZoom(); // re-register for the next zoom change
+    };
+    mq.addEventListener('change', handler);
+    cleanupZoomWatch = () => mq.removeEventListener('change', handler);
+  }
 
   watch(() => words.value, () => calculateGrid(), { deep: false });
 
   watch(containerRef, (el) => {
     observer?.disconnect();
+    cleanupZoomWatch?.();
     if (!el) return;
     calculateGrid();
+    watchZoom();
     observer = new ResizeObserver((entries) => {
       const { width, height } = entries[0].contentRect;
       calculateGrid(width, height);
@@ -65,6 +90,7 @@ export function useGrid(
 
   onBeforeUnmount(() => {
     observer?.disconnect();
+    cleanupZoomWatch?.();
   });
 
   return { columns, brickSize, fontSize, gap: GAP };

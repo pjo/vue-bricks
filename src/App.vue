@@ -1,24 +1,25 @@
 <template>
   <SpeedInsights />
+  <Analytics />
   <v-app>
     <v-main style="overflow: hidden;">
       <div class="stage">
-        <div ref="boxRef" class="resizable-container" :class="{ 'is-mobile': isMobile }">
+        <div ref="containerRef" class="resizable-container" :class="{ 'is-mobile': isMobile }">
 
           <!-- Grid layout -->
-          <div v-if="!isMobile" ref="containerRef" class="grid-wrapper">
+          <template v-if="!isMobile">
             <div
               class="bricks-grid"
               :style="{
                 gridTemplateColumns: `repeat(${columns}, ${brickSize}px)`,
                 gridAutoRows: `${brickSize}px`,
                 gap: gap + 'px',
-                '--brick-font-size': (fontSize / 16) + 'rem'
+                '--brick-font-size': fontSize + 'px'
               }"
             >
               <Brick v-for="(word, i) in words" :key="i" :label="word" />
             </div>
-          </div>
+          </template>
 
           <!-- Mobile: vertical scrollable list -->
           <div v-else class="mobile-list">
@@ -49,6 +50,7 @@ import Brick from "./components/Brick.vue";
 import { lists, type ListKey } from "./data/words";
 import { useGrid } from "./composables/useGrid";
 import { SpeedInsights } from "@vercel/speed-insights/vue";
+import { Analytics } from '@vercel/analytics/vue';
 
 function shuffle<T>(arr: T[]): T[] {
   const a = [...arr];
@@ -72,7 +74,6 @@ const words = computed(() => shuffledList.value.slice(0, count.value));
 const containerRef = ref<HTMLElement | null>(null);
 const { columns, brickSize, fontSize, gap } = useGrid(words, containerRef);
 
-const boxRef = ref<HTMLElement | null>(null);
 const boxWidth = ref(Infinity);
 const isMobile = computed(() => boxWidth.value < 480);
 
@@ -82,7 +83,7 @@ onMounted(() => {
   boxObserver = new ResizeObserver((entries) => {
     boxWidth.value = entries[0].contentRect.width;
   });
-  if (boxRef.value) boxObserver.observe(boxRef.value);
+  if (containerRef.value) boxObserver.observe(containerRef.value);
 });
 
 onBeforeUnmount(() => {
@@ -140,28 +141,23 @@ onBeforeUnmount(() => {
   max-width: 100%;
   max-height: 100%;
   resize: both;
-  overflow: hidden;
+  overflow: auto;
   border: 2px dashed #999;
   border-radius: 12px;
   background: white;
+  display: flex;
 }
 
 .resizable-container.is-mobile {
   overflow-y: auto;
   overflow-x: hidden;
-}
-
-.grid-wrapper {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
+  display: block;
 }
 
 .bricks-grid {
   display: grid;
+  margin: auto;
+  flex-shrink: 0;
 }
 
 .mobile-list {

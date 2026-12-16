@@ -1,4 +1,4 @@
-export type ListKey = "starwars" | "alphabet" | "dinosaurs" | "short" | "colors" | "animals" | "fruits" | "countries" | "programming" | "space" | "magic";
+export type ListKey = "starwars" | "alphabet" | "dinosaurs" | "short" | "short2to3" | "colors" | "animals" | "fruits" | "countries" | "programming" | "space" | "magic";
 
 export const lists: Record<ListKey, { label: string; items: string[] }> = {
   short: {
@@ -9,6 +9,13 @@ export const lists: Record<ListKey, { label: string; items: string[] }> = {
       "wave", "moon", "star", "lake", "hill", "road", "door", "ring",
       "drum", "bell", "bone", "coin", "dust", "foam", "frog", "glow",
       "hive", "iris", "jade", "knot", "lime", "mist", "newt", "oak",
+    ]
+  },
+  short2to3: {
+    label: "Short 2-3",
+    items: [
+      "an", "as", "at", "be", "by", "do", "go", "he", "if", "in", "is", "it", "me", "my", "no", "of", "on", "or", "so", "to", "up", "us", "we",
+      "and", "are", "but", "can", "for", "not", "the", "you",
     ]
   },
   dinosaurs: {
