@@ -75,3 +75,4 @@ The breakpoint is tracked by a `ResizeObserver` on the outer container, not the 
 | `src/data/words.ts` | Word list exports: Star Wars phrases, alphabet, dinosaur names, short common words |
 | `src/main.ts` | Creates Vue app, registers Vuetify globally |
 | `vite.config.ts` | Vite + Vue plugin + Vuetify auto-import |
+
